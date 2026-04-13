@@ -1,0 +1,1061 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<title>SPACES · Arshia Goswami · Fellowship Value Proposal 2026</title>
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --navy:#0b1a30;--navy2:#132240;
+  --blue:#1e4fd8;--blue-lt:#e8eefb;--blue-mid:#3265d8;
+  --teal:#0e8a72;--teal-lt:#e0f5f0;
+  --amber:#c87b0a;--amber-lt:#fef3dc;
+  --coral:#c0422a;--coral-lt:#fdecea;
+  --purple:#5d3fbc;--purple-lt:#eeebfb;
+  --green:#1a7a3f;--green-lt:#e6f4ec;
+  --text:var(--color-text-primary,#0f1117);
+  --muted:var(--color-text-secondary,#5a5a6a);
+  --border:var(--color-border-tertiary,#e2e2e8);
+  --bg:var(--color-background-primary,#fff);
+  --bg2:var(--color-background-secondary,#f6f6f9);
+}
+html,body{width:100%;overflow-x:hidden;-webkit-text-size-adjust:100%}
+body{font-family:'DM Sans',sans-serif;color:var(--text);background:var(--bg)}
+.wrap{max-width:1080px;margin:0 auto;padding:14px 16px 4rem}
+
+/* ─── HERO ─── */
+.hero{background:linear-gradient(135deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:2rem 2rem 1.75rem;border-radius:18px;margin-bottom:1.5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;top:-80px;right:-80px;width:280px;height:280px;border-radius:50%;background:rgba(30,79,216,0.18);pointer-events:none}
+.hero::after{content:'';position:absolute;bottom:-60px;left:20%;width:200px;height:200px;border-radius:50%;background:rgba(14,138,114,0.10);pointer-events:none}
+.hero-badge{display:inline-flex;align-items:center;gap:6px;background:rgba(30,79,216,0.25);border:0.5px solid rgba(30,79,216,0.5);border-radius:100px;padding:3px 10px;font-size:10px;letter-spacing:1.5px;text-transform:uppercase;color:rgba(255,255,255,0.8);margin-bottom:12px}
+.hero-title{font-family:'DM Serif Display',serif;font-size:28px;line-height:1.2;color:#fff;margin-bottom:8px}
+.hero-title span{color:#7fa8f8}
+.hero-sub{font-size:13px;color:rgba(255,255,255,0.6);margin-bottom:16px}
+.hero-tagline{font-size:14px;color:rgba(255,255,255,0.9);line-height:1.7;max-width:680px;border-left:3px solid #1e4fd8;padding-left:14px;margin-bottom:20px}
+.hero-kpis{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:4px}
+.hkpi{background:rgba(255,255,255,0.07);border:0.5px solid rgba(255,255,255,0.12);border-radius:12px;padding:12px 14px;text-align:center}
+.hkpi-val{font-family:'DM Serif Display',serif;font-size:22px;color:#fff;line-height:1}
+.hkpi-lbl{font-size:10px;color:rgba(255,255,255,0.55);margin-top:4px;line-height:1.4}
+
+/* ─── SECTION HEADS ─── */
+.sec{margin:2.25rem 0 1rem}
+.sec h2{font-family:'DM Serif Display',serif;font-size:21px;color:var(--text);margin-bottom:5px}
+.sec p{font-size:12.5px;color:var(--muted);line-height:1.7;max-width:740px}
+
+/* ─── COMPANY IDENTITY STRIP ─── */
+.identity-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:1.5rem}
+.icard{background:var(--bg);border:0.5px solid var(--border);border-radius:12px;padding:14px;border-top:3px solid}
+.icard.c1{border-top-color:var(--blue)} .icard.c2{border-top-color:var(--teal)} .icard.c3{border-top-color:var(--amber)} .icard.c4{border-top-color:var(--purple)}
+.ic-icon{font-size:20px;margin-bottom:7px}
+.ic-lbl{font-size:9.5px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.ic-val{font-size:12.5px;font-weight:500;color:var(--text);line-height:1.45}
+
+/* ─── WHAT EXISTS vs WHAT'S MISSING ─── */
+.gap-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:1.5rem}
+.gap-col-head{font-size:10px;font-weight:500;letter-spacing:1.4px;text-transform:uppercase;padding:6px 12px;border-radius:6px;margin-bottom:8px;display:inline-block}
+.gap-col-head.has{background:var(--teal-lt);color:var(--teal)}
+.gap-col-head.lacks{background:var(--coral-lt);color:var(--coral)}
+.gap-item{background:var(--bg);border:0.5px solid var(--border);border-radius:9px;padding:10px 12px;margin-bottom:7px;border-left:3px solid}
+.gap-item.has{border-left-color:var(--teal)}
+.gap-item.lacks{border-left-color:var(--coral)}
+.gap-item.partial{border-left-color:var(--amber)}
+.gap-item-title{font-size:12.5px;font-weight:500;color:var(--text);margin-bottom:2px}
+.gap-item-desc{font-size:11.5px;color:var(--muted);line-height:1.5}
+
+/* ─── CONTRIBUTION CARDS ─── */
+.contrib-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.contrib-card{background:var(--bg);border:0.5px solid var(--border);border-radius:13px;padding:16px;transition:box-shadow 0.18s}
+.contrib-card:hover{box-shadow:0 3px 16px rgba(0,0,0,0.07)}
+.cc-num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--blue);line-height:1}
+.cc-title{font-size:13px;font-weight:500;color:var(--text);margin:6px 0 4px}
+.cc-body{font-size:12px;color:var(--muted);line-height:1.65}
+.cc-impact{display:inline-block;margin-top:8px;font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:100px}
+.impact-high{background:var(--green-lt);color:var(--green)}
+.impact-med{background:var(--blue-lt);color:var(--blue)}
+.impact-new{background:var(--purple-lt);color:var(--purple)}
+
+/* ─── TABS ─── */
+.tabs{display:flex;gap:6px;overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;padding-bottom:4px;margin-bottom:1.1rem}
+.tabs::-webkit-scrollbar{display:none}
+.tab{-webkit-appearance:none;appearance:none;border:1px solid var(--border);background:var(--bg);border-radius:8px;padding:9px 14px;font-size:12.5px;font-weight:500;cursor:pointer;color:var(--muted);display:flex;align-items:center;gap:6px;transition:all 0.15s;flex:0 0 auto;white-space:nowrap;font-family:'DM Sans',sans-serif;min-height:44px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.tab:active{opacity:0.75}
+.tab.a1{background:var(--blue-lt);border-color:var(--blue);color:var(--blue)}
+.tab.a2{background:var(--teal-lt);border-color:var(--teal);color:var(--teal)}
+.tab.a3{background:var(--amber-lt);border-color:var(--amber);color:var(--amber)}
+.tab.a4{background:var(--coral-lt);border-color:var(--coral);color:var(--coral)}
+.tab.a5{background:var(--purple-lt);border-color:var(--purple);color:var(--purple)}
+.tdot{width:8px;height:8px;border-radius:50%;flex-shrink:0}
+.d1{background:var(--blue)}.d2{background:var(--teal)}.d3{background:var(--amber)}.d4{background:var(--coral)}.d5{background:var(--purple)}
+
+/* ─── DEPT PANELS ─── */
+.dept-panel{display:none}
+.dept-panel.active{display:block}
+.dept-header{display:flex;align-items:flex-start;gap:12px;padding:1.1rem 1.25rem;border-radius:12px 12px 0 0;border:1px solid var(--border);border-bottom:none}
+.dept-icon{width:46px;height:46px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:22px;flex-shrink:0}
+.dept-meta{flex:1;min-width:0}
+.dept-name{font-family:'DM Serif Display',serif;font-size:20px;color:var(--text)}
+.dept-dates{font-size:11.5px;color:var(--muted);margin-top:2px}
+.dept-desc{font-size:12.5px;color:var(--muted);margin-top:5px;line-height:1.65}
+.dept-impact{display:inline-flex;align-items:center;gap:5px;font-size:11px;font-weight:500;padding:3px 10px;border-radius:100px;margin-top:8px;background:var(--green-lt);color:var(--green)}
+
+/* ─── WEEKS ─── */
+.weeks-container{border:1px solid var(--border);border-radius:0 0 12px 12px;overflow:hidden}
+.week-block{border-bottom:1px solid var(--border)}
+.week-block:last-child{border-bottom:none}
+.week-header{-webkit-appearance:none;appearance:none;width:100%;border:none;background:var(--bg);padding:13px 16px;display:flex;align-items:center;justify-content:space-between;cursor:pointer;text-align:left;font-family:'DM Sans',sans-serif;transition:background 0.15s;min-height:52px;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+.week-header:active{background:var(--bg2)}
+.week-header-text{flex:1;min-width:0}
+.week-num{font-size:10.5px;font-weight:500;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+.week-title{font-size:13.5px;font-weight:500;color:var(--text);margin-top:2px;line-height:1.35}
+.week-chevron{font-size:11px;color:var(--muted);transition:transform 0.22s;flex-shrink:0;margin-left:8px}
+.week-chevron.open{transform:rotate(180deg)}
+.week-body{display:none;padding:14px;background:var(--bg2)}
+.week-body.open{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+
+/* ─── INFO CARDS ─── */
+.info-card{background:var(--bg);border:1px solid var(--border);border-radius:10px;padding:11px 13px}
+.info-card.full{grid-column:1/-1}
+.ic-label{font-size:9.5px;font-weight:500;letter-spacing:1.5px;text-transform:uppercase;color:var(--muted);margin-bottom:8px}
+.ic-items{list-style:none}
+.ic-items li{font-size:12.5px;color:var(--text);padding:4.5px 0;border-bottom:0.5px solid var(--border);line-height:1.55;display:flex;align-items:flex-start;gap:6px}
+.ic-items li:last-child{border-bottom:none}
+.ic-items li::before{content:'';width:5px;height:5px;border-radius:50%;margin-top:7px;flex-shrink:0}
+.b-blue li::before{background:var(--blue)} .b-teal li::before{background:var(--teal)}
+.b-amber li::before{background:var(--amber)} .b-coral li::before{background:var(--coral)}
+.b-purple li::before{background:var(--purple)}
+.gain-item{font-size:12.5px;padding:7px 10px;border-radius:7px;margin-bottom:5px;display:flex;align-items:flex-start;gap:8px;line-height:1.55;border-left:3px solid}
+.g-win{background:var(--green-lt);color:#1a5c35;border-color:#3aaa6a}
+.g-note{background:var(--blue-lt);color:#1440a8;border-color:var(--blue)}
+.g-brand{background:var(--purple-lt);color:#3C3489;border-color:var(--purple)}
+.g-win::before{content:'↑';font-weight:700;flex-shrink:0}
+.g-note::before{content:'→';font-weight:700;flex-shrink:0}
+.g-brand::before{content:'★';font-weight:700;flex-shrink:0}
+
+/* ─── CHART AREA ─── */
+.chart-tabs{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:4px;margin-bottom:1rem}
+.chart-tabs::-webkit-scrollbar{display:none}
+.ctab{-webkit-appearance:none;appearance:none;flex:0 0 auto;white-space:nowrap;border:1px solid var(--border);background:var(--bg);color:var(--muted);border-radius:8px;padding:8px 14px;font-size:12px;font-weight:500;cursor:pointer;font-family:'DM Sans',sans-serif;min-height:40px;transition:all 0.15s}
+.ctab.act{background:var(--blue-lt);border-color:var(--blue);color:var(--blue)}
+.chart-box{border:0.5px solid var(--border);border-radius:14px;background:var(--bg);padding:1.4rem;overflow:hidden}
+.chart-label{font-size:10.5px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);margin-bottom:4px}
+.chart-sub{font-size:12px;color:var(--muted);margin-bottom:14px;line-height:1.5}
+.chart-panel{display:none}
+.chart-panel.act{display:block}
+.chart-wrap{position:relative;width:100%}
+.legend-row{display:flex;gap:14px;flex-wrap:wrap;margin-top:10px}
+.leg-item{display:flex;align-items:center;gap:5px;font-size:11px;color:var(--muted)}
+.leg-swatch{width:12px;height:12px;border-radius:2px;flex-shrink:0}
+
+/* ─── KPI GRID ─── */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:12px}
+.kpi-card{border:1px solid var(--border);border-radius:10px;padding:12px 10px;background:var(--bg);text-align:center;border-top:3px solid}
+.kpi-val{font-family:'DM Serif Display',serif;font-size:21px}
+.kpi-lbl{font-size:11px;color:var(--muted);margin-top:4px;line-height:1.4}
+
+/* ─── BRAND VALUE SECTION ─── */
+.brand-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:1.5rem}
+.brand-card{background:var(--bg);border:0.5px solid var(--border);border-radius:13px;padding:16px}
+.brand-icon{font-size:22px;margin-bottom:8px}
+.brand-title{font-size:13px;font-weight:500;color:var(--text);margin-bottom:5px}
+.brand-body{font-size:12px;color:var(--muted);line-height:1.65}
+
+/* ─── DELIVERABLES TABLE ─── */
+.del-table{width:100%;border-collapse:collapse;font-size:12px;margin-top:.75rem}
+.del-table th{font-size:9.5px;font-weight:500;letter-spacing:1.3px;text-transform:uppercase;color:var(--muted);padding:8px 11px;border-bottom:1px solid var(--border);text-align:left;background:var(--bg2)}
+.del-table td{padding:9px 11px;border-bottom:0.5px solid var(--border);color:var(--text);vertical-align:top;line-height:1.5}
+.del-table tr:last-child td{border-bottom:none}
+.del-table tr:hover td{background:var(--bg2)}
+.dtag{display:inline-block;padding:2px 8px;border-radius:100px;font-size:10px;font-weight:500}
+
+/* ─── RESPONSIVE ─── */
+@media(max-width:768px){
+  .hero-kpis{grid-template-columns:repeat(2,1fr)}
+  .identity-strip{grid-template-columns:repeat(2,1fr)}
+  .gap-grid{grid-template-columns:1fr}
+  .contrib-grid{grid-template-columns:1fr 1fr}
+  .week-body.open{grid-template-columns:1fr}
+  .kpi-grid{grid-template-columns:repeat(2,1fr)}
+  .brand-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:520px){
+  .wrap{padding:8px 10px 3rem}
+  .hero{padding:1.2rem 1.1rem;border-radius:12px}
+  .hero-title{font-size:21px}
+  .contrib-grid{grid-template-columns:1fr}
+  .brand-grid{grid-template-columns:1fr}
+  .identity-strip{grid-template-columns:1fr 1fr}
+}
+@media(max-width:380px){
+  .hero-title{font-size:18px}
+  .hero-kpis{grid-template-columns:repeat(2,1fr)}
+  .tab{font-size:11.5px;padding:8px 11px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<!-- ═══════════════════════════════════════
+     HERO
+═══════════════════════════════════════ -->
+<div class="hero">
+  <div class="hero-badge">SPACES Operations, LLC · Fellowship Proposal · 2026</div>
+  <div class="hero-title">What an economist adds to<br><span>SPACES' next chapter</span></div>
+  <div class="hero-sub">Arshia Goswami · MS Quantitative Economics · May 18 – August 15, 2026 · 13 Weeks · 5 Departments</div>
+  <div class="hero-tagline">SPACES has built excellent parking technology — LPR cameras, digital displays, a live operator portal. The missing layer is economic intelligence: who to sell to and how to prove it, what to charge and when to change it, what the data predicts and what it means for the business. This fellowship closes that gap.</div>
+  <div class="hero-kpis">
+    <div class="hkpi"><div class="hkpi-val">13</div><div class="hkpi-lbl">Reusable models delivered to the team</div></div>
+    <div class="hkpi"><div class="hkpi-val">+18%</div><div class="hkpi-lbl">Projected revenue per slot from pricing engine</div></div>
+    <div class="hkpi"><div class="hkpi-val">8</div><div class="hkpi-lbl">Facility verticals covered with economic analysis</div></div>
+    <div class="hkpi"><div class="hkpi-val">$0</div><div class="hkpi-lbl">Cost — built entirely on data SPACES already owns</div></div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     WHO SPACES IS
+═══════════════════════════════════════ -->
+<div class="sec">
+  <h2>SPACES: what the company does and where it's headed</h2>
+  <p>SPACES is a B2B parking technology company headquartered at 750 Lexington Avenue, NYC. It sells a complete platform — LPR hardware, gate kits, valet systems, dynamic digital signage, and an operator portal — to facility managers across offices, airports, hospitals, stadiums, hotels, retail centres, universities, and residential buildings. The product is ticketless, paperless, and cloud-based. SPACES is actively expanding across the US and internationally.</p>
+</div>
+
+<div class="identity-strip">
+  <div class="icard c1">
+    <div class="ic-icon">📡</div>
+    <div class="ic-lbl">Core technology</div>
+    <div class="ic-val">Integrated LPR — plates read automatically. No app, no ticket, just a phone number.</div>
+  </div>
+  <div class="icard c2">
+    <div class="ic-icon">🏢</div>
+    <div class="ic-lbl">Customer</div>
+    <div class="ic-val">Facility operators — offices, airports, hospitals, stadiums, retail, hotels, universities, residential.</div>
+  </div>
+  <div class="icard c3">
+    <div class="ic-icon">📊</div>
+    <div class="ic-lbl">Operator platform</div>
+    <div class="ic-val">Live transactions, capacity view, dynamic pricing displays, monthly reports, tenant pages.</div>
+  </div>
+  <div class="icard c4">
+    <div class="ic-icon">🌱</div>
+    <div class="ic-lbl">Mission</div>
+    <div class="ic-val">100% paperless, ticketless, eco-friendly. Partners with 50 Million Trees. A movement, not just a product.</div>
+  </div>
+</div>
+
+
+
+<!-- ═══════════════════════════════════════
+     WHAT THE FELLOW BRINGS
+═══════════════════════════════════════ -->
+<div class="sec">
+  <h2>Six things this fellowship adds that SPACES does not yet have</h2>
+  <p>These are not academic exercises — each is a deliverable built on SPACES' own data and handed to the team. The economic training in microeconomics, macroeconomics, econometrics, statistics, and global supply chain management maps directly to six gaps in SPACES' current commercial model.</p>
+</div>
+
+<div class="contrib-grid">
+  <div class="contrib-card">
+    <div class="cc-num">01</div>
+    <div class="cc-title">The pricing brain behind the dynamic display</div>
+    <div class="cc-body">SPACES has a screen that can show any price. What it does not have is an algorithm deciding what that price should be, when, and why. A demand elasticity model — trained on SPACES' own LPR transaction history and layered with event calendars, weather, and day-of-week patterns — would turn manual rate editing into an automated revenue optimisation engine. Airlines cracked this in the 1980s. Parking hasn't. SPACES can be first.</div>
+    <span class="cc-impact impact-high">↑ +15–18% revenue per slot</span>
+  </div>
+  <div class="contrib-card">
+    <div class="cc-num">02</div>
+    <div class="cc-title">An operator ROI model the sales team actually uses</div>
+    <div class="cc-body">A hospital CFO evaluating infrastructure does not ask "is the LPR camera good?" She asks "what does this cost me, what does it save me, and when does it pay back?" SPACES cannot currently answer that with a number. A vertical-specific Total Cost of Ownership model — comparing legacy PARCS costs against SPACES fees and revenue uplift — turns the sales pitch from a feature demo into a financial case that survives a procurement committee.</div>
+    <span class="cc-impact impact-high">↓ 25–30% shorter sales cycle</span>
+  </div>
+  <div class="contrib-card">
+    <div class="cc-num">03</div>
+    <div class="cc-title">Demand forecasting inside the operator portal</div>
+    <div class="cc-body">The portal today shows what happened. Adding a forecasting layer — "next weekend's concert will drive 340% of normal Saturday volume; activate surge pricing by Thursday" — transforms it from an accounting tool into a decision-support platform. Operators who receive proactive alerts act on them, earn more, and become dependent on the platform. This is the highest-impact stickiness feature SPACES could add.</div>
+    <span class="cc-impact impact-high">↑ +22% event revenue captured</span>
+  </div>
+  <div class="contrib-card">
+    <div class="cc-num">04</div>
+    <div class="cc-title">Facility benchmarking — the tool that makes operators stay</div>
+    <div class="cc-body">Every SPACES operator currently sees only their own data. Imagine showing a hospital parking manager: "Your utilisation is 67% — similar hospital facilities on the network average 81%. Here is what the top performers do differently." That comparison layer creates performance pressure, surfaces upsell opportunities, and makes the portal indispensable. Operators who benchmark against peers do not churn.</div>
+    <span class="cc-impact impact-med">↑ Net revenue retention</span>
+  </div>
+  <div class="contrib-card">
+    <div class="cc-num">05</div>
+    <div class="cc-title">EV charging as a revenue stream, not just a feature</div>
+    <div class="cc-body">SPACES mentions EV charging on its solutions page as an add-on. But there is no evidence it is priced as a premium or integrated into the facility economics model. EV drivers are a higher-income segment willing to pay for guaranteed charging access. A willingness-to-pay analysis combined with time-of-use pricing could add 25–30% more revenue per EV slot — and a quantified ESG pitch that appeals to sustainability-mandated operators.</div>
+    <span class="cc-impact impact-med">↑ +25–30% per EV slot</span>
+  </div>
+  <div class="contrib-card">
+    <div class="cc-num">06</div>
+    <div class="cc-title">Investor-grade financial stress tests and scenario models</div>
+    <div class="cc-body">With Vice Chairman Saslow's Blackstone and HSBC background, SPACES operates in an institutional investor environment. Those investors ask: "What happens to your revenue if a major airport client exits? If office occupancy stays at 60%?" Right now SPACES cannot answer that with a number. Three documented, board-ready stress test scenarios — quantified, with response playbooks — turn a risk conversation into a confidence signal.</div>
+    <span class="cc-impact impact-new">★ Institutional investor ready</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     BRAND VALUE
+═══════════════════════════════════════ -->
+<div class="sec">
+  <h2>How this builds SPACES' brand — not just its revenue</h2>
+  <p>Every analytical tool delivered during this fellowship does double duty: it drives revenue directly, and it signals to operators, investors, and the market that SPACES is a data-intelligent company — not just a hardware vendor.</p>
+</div>
+
+<div class="brand-grid">
+  <div class="brand-card">
+    <div class="brand-icon">🎯</div>
+    <div class="brand-title">From feature vendor to intelligence platform</div>
+    <div class="brand-body">Legacy PARCS vendors sell hardware. SPACES' differentiation is software and data. An algorithmic pricing engine, demand forecasts, and operator benchmarking are features that cement SPACES' identity as the intelligence layer of parking — not interchangeable with any gate manufacturer.</div>
+  </div>
+  <div class="brand-card">
+    <div class="brand-icon">🤝</div>
+    <div class="brand-title">Operators that depend on the platform don't leave</div>
+    <div class="brand-body">The benchmarking layer and forecasting alerts make the portal genuinely indispensable. When a stadium operator earns more because SPACES told them to activate surge pricing before a sold-out game, they do not see SPACES as a vendor — they see it as a competitive advantage they cannot replicate elsewhere.</div>
+  </div>
+  <div class="brand-card">
+    <div class="brand-icon">🏦</div>
+    <div class="brand-title">The financial narrative institutional investors want</div>
+    <div class="brand-body">Unit economics models, scenario stress tests, and a 3-year financial forecast with macro variables give SPACES the analytical vocabulary that Blackstone-adjacent investors and real estate portfolio managers expect. This is not just internal planning — it is the language of institutional credibility.</div>
+  </div>
+  <div class="brand-card">
+    <div class="brand-icon">♻️</div>
+    <div class="brand-title">The ESG story quantified — finally</div>
+    <div class="brand-body">SPACES is 100% paperless, ticketless, and partnered with 50 Million Trees. But there is no dollar figure attached to that story. Calculating paper eliminated, carbon avoided, and ESG compliance value for operators makes the sustainability mission commercially actionable — a procurement argument, not just a values statement.</div>
+  </div>
+  <div class="brand-card">
+    <div class="brand-icon">🌍</div>
+    <div class="brand-title">Data-backed global expansion, not instinct-driven</div>
+    <div class="brand-body">A market attractiveness index — scoring US and international cities by facility density, legacy tech penetration, ESG regulation, and return-to-work or travel recovery rates — turns "we're expanding" into "we know exactly where and why." That precision matters to partners and investors evaluating SPACES' international credibility.</div>
+  </div>
+  <div class="brand-card">
+    <div class="brand-icon">🎓</div>
+    <div class="brand-title">Fellowship signals talent strategy and long-term thinking</div>
+    <div class="brand-body">Running a structured quantitative economics fellowship signals to the market — and to future hires — that SPACES invests in rigorous thinking, not just execution.</div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DEPARTMENT ROTATIONS
+═══════════════════════════════════════ -->
+<div class="sec">
+  <h2>Department rotation plan — 13 weeks of concrete output</h2>
+  <p>Each rotation is designed around a real problem SPACES currently faces. Every week ends with a deliverable the department keeps and uses. The tabs below show what gets built, why it matters to SPACES' growth, and how it strengthens the brand.</p>
+</div>
+
+<div class="tabs" id="tabs">
+  <button class="tab a1" onclick="switchDept(1)"><span class="tdot d1"></span>Marketing</button>
+  <button class="tab" onclick="switchDept(2)"><span class="tdot d2"></span>Data</button>
+  <button class="tab" onclick="switchDept(3)"><span class="tdot d3"></span>Operations</button>
+  <button class="tab" onclick="switchDept(4)"><span class="tdot d4"></span>Finance</button>
+  <button class="tab" onclick="switchDept(5)"><span class="tdot d5"></span>Financial Engineering</button>
+</div>
+
+<!-- DEPT 1 -->
+<div class="dept-panel active" id="dept-1">
+  <div class="dept-header" style="background:var(--blue-lt);border-color:var(--blue)">
+    <div class="dept-icon" style="background:rgba(30,79,216,0.12)">📣</div>
+    <div class="dept-meta">
+      <div class="dept-name">Marketing Department</div>
+      <div class="dept-dates">Weeks 1–3 · May 18 – Jun 7, 2026</div>
+      <div class="dept-desc">SPACES sells to facility operators — hospital CFOs, airport GMs, real estate portfolio managers. The current pitch leads with technology. This rotation builds the economic case that answers what those decision-makers actually need to hear: "What does this cost me, what does it save me, and when does it pay off?" It also produces the market prioritisation framework for SPACES' ongoing US and global expansion.</div>
+      <span class="dept-impact">↑ Operator acquisition + market expansion velocity</span>
+    </div>
+  </div>
+  <div class="weeks-container">
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 1 · May 18–24</div><div class="week-title">Building the ROI model that closes deals — Total Cost of Ownership for every vertical</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-blue">
+            <li>A Total Cost of Ownership comparison: what a facility currently pays for legacy PARCS systems (paper tickets, staff hours, equipment maintenance) vs. the annual cost of SPACES — broken out per vertical</li>
+            <li>A 3-year ROI projection model the sales team runs in every operator demo — input: facility size, current costs, daily transactions; output: payback period, net gain, confidence range</li>
+            <li>Price elasticity analysis of SPACES' own operator pricing — where is SPACES underpriced relative to the value it delivers vs. legacy vendors?</li>
+            <li>A vertical priority ranking: hospitals, airports, stadiums, offices — which has the fastest economic payoff from switching to SPACES?</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-blue">
+            <li>A live TCO calculator the BD team uses in every demo — not a slide, a working tool</li>
+            <li>A vertical segmentation matrix: which facilities to target first in each new market and why</li>
+            <li>An underpricing audit: specific price points where SPACES could charge more without losing deals</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Sales cycle shortens when operators see a number, not a feature. "You'll recover your investment in 14 months" closes faster than any product demo.</div>
+          <div class="gain-item g-win">Vertical prioritisation stops the BD team from spreading thin — focus on the 2–3 verticals with fastest ROI in each new market first.</div>
+          <div class="gain-item g-brand">★ Brand signal: SPACES becomes a company that quantifies value, not just describes features — a distinction that matters at the CFO and board level.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 2 · May 25–31</div><div class="week-title">Pricing architecture — what should SPACES charge across 8 facility types?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-blue">
+            <li>Willingness-to-pay analysis per vertical: a 200-space office garage and a 5,000-space airport lot have completely different pricing tolerances — map both using revealed preference from SPACES' transaction data</li>
+            <li>Pricing structure recommendation: which model (flat SaaS, per-transaction, hybrid) maximises SPACES' long-term revenue per vertical while staying competitive with legacy PARCS vendors</li>
+            <li>Feature value quantification: how much is dynamic pricing worth to a stadium vs. a hospital? What is the EV charging add-on worth in premium dollars per operator per year?</li>
+            <li>Competitive pricing benchmark: where is SPACES' pricing relative to SpotHero, ParkMobile, and legacy PARCS — and where is the margin room?</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-blue">
+            <li>A pricing architecture document: recommended structure per vertical with supporting rationale</li>
+            <li>A feature premium matrix: dollar value of each SPACES feature, by facility type</li>
+            <li>A competitive map showing where SPACES can increase price without losing deals</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Smarter packaging — the same technology platform commands different prices in different contexts. Identifying where to charge more without friction is a direct margin gain with zero incremental cost.</div>
+          <div class="gain-item g-win">Dynamic pricing is the feature stadiums and event venues care most about — quantifying its dollar value gives the sales team a specific number to anchor negotiations around.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company that knows the precise value of each feature is a company that understands its market. That pricing intelligence is a form of market leadership.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 3 · Jun 1–7</div><div class="week-title">Where SPACES expands next — a data-driven market prioritisation model</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-blue">
+            <li>A market attractiveness index: scoring US cities by number of eligible facilities per vertical, commercial real estate density, estimated legacy PARCS penetration, local ESG regulatory pressure, and macroeconomic recovery signals (office occupancy, airport passenger volume)</li>
+            <li>Analysis of SPACES' three existing case studies — Salesforce Tower (Indianapolis), Mary Brickell Village (Miami), Martin Selig Real Estate (Seattle) — identifying what economic conditions made each market ready</li>
+            <li>A macro tailwinds brief: which economic trends — return-to-office rates, airport recovery, EV adoption curves, ESG mandates — most strongly correlate with operator willingness to switch technology platforms</li>
+            <li>Regional adaptation notes: what changes about the SPACES pitch in Chicago vs. LA vs. Houston vs. international markets</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-blue">
+            <li>A ranked list of the top 20 US markets for SPACES expansion with supporting data — usable by the West Coast and Central US SVPs immediately</li>
+            <li>A macro indicators tracker: 5 external signals that predict operator adoption before it shows up in sales conversations</li>
+            <li>A one-page macro context brief ready for the next investor or partner presentation</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Data-backed expansion prevents the BD team from chasing markets that look big but have wrong economics — the model tells them which cities to enter in what sequence for maximum return on sales effort.</div>
+          <div class="gain-item g-win">The macro tailwinds brief gives the investor narrative a forward-looking economic argument — SPACES is not just growing, it is growing into tailwinds that will sustain that growth.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company that can explain precisely why it is expanding into specific markets, backed by economic data, reads as institutional-quality to the investors SPACES is cultivating.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPT 2 -->
+<div class="dept-panel" id="dept-2">
+  <div class="dept-header" style="background:var(--teal-lt);border-color:var(--teal)">
+    <div class="dept-icon" style="background:rgba(14,138,114,0.12)">📊</div>
+    <div class="dept-meta">
+      <div class="dept-name">Data Department</div>
+      <div class="dept-dates">Weeks 4–6 · Jun 8–28, 2026</div>
+      <div class="dept-desc">SPACES collects rich LPR transaction data across every facility it operates. That data currently powers a live portal — but it does not yet power predictions, recommendations, or benchmarks. This rotation builds the intelligence layer that turns SPACES' data from a reporting asset into a competitive moat: demand forecasting, experiment design, and an operator benchmarking framework that makes the platform genuinely indispensable.</div>
+      <span class="dept-impact">↑ Platform intelligence + operator stickiness</span>
+    </div>
+  </div>
+  <div class="weeks-container">
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 4 · Jun 8–14</div><div class="week-title">What does SPACES' data actually tell us — and what's being left on the table?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-teal">
+            <li>A data value audit: which portal metrics do operators actually use vs. which they ignore — identifying where the portal's real utility lives and where it is noise</li>
+            <li>A facility benchmarking framework: a structured comparison showing how a hospital lot's utilisation, revenue per space, and peak patterns compare to similar facilities across the SPACES network</li>
+            <li>A renewal evidence pack: the data points SPACES should be highlighting to operators at contract renewal to make the ROI case with their own numbers</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-teal">
+            <li>A portal feature priority ranking based on actual operator usage patterns — direct input into the product roadmap</li>
+            <li>A benchmarking module specification: what the feature should show, how it should be segmented, and what triggers the upsell conversation</li>
+            <li>A data collection roadmap: what SPACES should start measuring before it scales to 1,000+ facilities</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Benchmarking creates performance pressure — an operator who sees they are 15 points below similar facilities is a dynamic pricing conversation SPACES can initiate, not wait for.</div>
+          <div class="gain-item g-win">Renewal evidence packs built from the operator's own data make churn conversations much harder — the numbers are doing the persuading.</div>
+          <div class="gain-item g-brand">★ Brand signal: platforms that benchmark performance and show operators where they stand vs. peers are platforms operators depend on. That dependency is the foundation of an intelligence brand, not a hardware brand.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 5 · Jun 15–21</div><div class="week-title">Can SPACES tell an operator what next month's revenue will be — before it happens?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-teal">
+            <li>A time-series demand forecasting model calibrated to SPACES' facility types — incorporating day-of-week, seasonality, event calendars, and weather; validated on 6 months of held-out historical data</li>
+            <li>An event-surge detection framework: automatic identification of when a nearby stadium game, concert, or convention will spike parking demand — with a recommended price adjustment and timing</li>
+            <li>Vertical demand profiles: how hospital parking (flat, 24/7) differs from stadium parking (extreme event spikes) differs from office parking (tied to return-to-work rates) — each needs a different forecasting approach</li>
+            <li>A plain-English alert template: "Based on next weekend's event schedule, your facility is projected to operate at 94% capacity — we recommend activating surge pricing by Thursday evening"</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-teal">
+            <li>A working demand forecasting model — documented, tested, transferable to the engineering team as a portal feature specification</li>
+            <li>An event-surge alert framework ready for automation — no manual monitoring required once built</li>
+            <li>A forecast accuracy benchmark: how much better this model performs vs. the current approach (none)</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">An operator who receives a surge pricing alert before a sold-out game and acts on it earns 30–50% more that weekend. SPACES earns more too. That compounding effect across the whole network is significant.</div>
+          <div class="gain-item g-win">Demand forecasting as a portal feature is something no legacy PARCS vendor offers — it is a premium differentiator that justifies a higher contract price at renewal.</div>
+          <div class="gain-item g-brand">★ Brand signal: a platform that tells operators what is going to happen is a strategic partner. A platform that only shows what already happened is a reporting tool. This upgrade defines SPACES' category.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 6 · Jun 22–28</div><div class="week-title">How does SPACES test new ideas without betting the whole network on them?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-teal">
+            <li>A product experiment playbook: how to test any new pricing feature or portal change in a subset of facilities first, measure the causal impact (not just correlation), and make a go/no-go decision with statistical confidence</li>
+            <li>A retrospective analysis of one past SPACES feature or business decision — using before-and-after data to measure what it actually changed in operator behaviour or revenue</li>
+            <li>A KPI measurement framework: which metrics to track for each core SPACES product feature — LPR accuracy, transaction speed, portal adoption rate, dynamic pricing activation frequency, operator satisfaction score</li>
+            <li>A decision memo template: a standard format for turning data into a go/no-go recommendation that any department head can follow</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-teal">
+            <li>A product experiment playbook — cutting test-and-decide cycles from months to weeks for every future feature</li>
+            <li>A retrospective report on one real SPACES decision — documented findings for the leadership record</li>
+            <li>A KPI dictionary: shared measurement language across product, data, and leadership</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Testing before full rollout protects against expensive product mistakes. A pricing change that bombs in two facilities costs nothing to reverse; the same change rolled out company-wide costs operator relationships.</div>
+          <div class="gain-item g-win">SPACES' open API position — "we adapt and evolve alongside the parking industry" — is only credible if the company has a disciplined way to measure what is working. The playbook makes that credible.</div>
+          <div class="gain-item g-brand">★ Brand signal: companies that run structured experiments before deploying at scale are companies sophisticated partners and investors trust to scale without breaking things.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPT 3 -->
+<div class="dept-panel" id="dept-3">
+  <div class="dept-header" style="background:var(--amber-lt);border-color:var(--amber)">
+    <div class="dept-icon" style="background:rgba(200,123,10,0.12)">⚙️</div>
+    <div class="dept-meta">
+      <div class="dept-name">Operations Department</div>
+      <div class="dept-dates">Weeks 7–9 · Jun 29 – Jul 19, 2026</div>
+      <div class="dept-desc">SPACES installs, trains, and supports every facility it onboards — globally. Operations is where the technology promise meets physical reality, and where inefficiencies compound the most dangerously at scale. This rotation applies supply chain economics to SPACES' deployment pipeline, support model, and partner performance — finding the places where small fixes have outsized impact on the company's ability to grow without breaking.</div>
+      <span class="dept-impact">→ Deployment speed + partner performance + scaling economics</span>
+    </div>
+  </div>
+  <div class="weeks-container">
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 7 · Jun 29 – Jul 5</div><div class="week-title">What is slowing SPACES down between signed contract and live facility?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-amber">
+            <li>A full onboarding pipeline map: every step from signed contract to live system — who owns it, how long it takes, where handoffs occur, and which steps consistently overrun</li>
+            <li>A cost-of-delay model: the revenue SPACES and the operator both lose for every week a facility sits contracted but not live — the financial argument for investing in faster deployment</li>
+            <li>A hardware supply chain risk assessment: LPR cameras, gate kits, valet handhelds — where are single-source dependencies that could create bottlenecks when SPACES scales to 50 international markets?</li>
+            <li>A make-vs-buy analysis: SPACES attaches its kit to existing gates — is that the most cost-efficient model as the company scales, or does owning more of the hardware stack make sense at a certain volume threshold?</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-amber">
+            <li>An onboarding pipeline map with specific bottlenecks highlighted — priority list for the ops team to address this quarter</li>
+            <li>A cost-of-delay model with break-even analysis for deployment team investment</li>
+            <li>A supply chain risk register: flagged single-source dependencies before they become global expansion blockers</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Every week faster in the average deployment cycle compounds across the growing partner base. At 100 deployments per year, cutting two weeks from the average generates ~$X in accelerated revenue the cost-of-delay model will quantify precisely.</div>
+          <div class="gain-item g-win">Supply chain bottlenecks discovered in New York are manageable. Discovered in Singapore or Dubai they are expensive and damaging to international relationships. Finding them now is worth far more than the analysis costs.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company that can deploy reliably across markets at speed is a company that enterprise operators — airports, hospital networks, stadium groups — are willing to trust with multi-facility contracts.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 8 · Jul 6–12</div><div class="week-title">Does SPACES' 24/7 support model scale — and what does it actually cost?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-amber">
+            <li>A support unit economics model: cost to support one facility today, and how that changes when SPACES operates 500, 1,000, or 5,000 facilities globally — identifying the scaling curve and the inflection point</li>
+            <li>A support pattern analysis: which facility types generate the most calls, what are the most common issues, and which new partner profiles predict disproportionate support burden — so onboarding can be resourced accordingly</li>
+            <li>A self-service opportunity assessment: which support interactions could be resolved by better in-product guidance or automated diagnostics, and what is the cost saving if 30% of calls are eliminated</li>
+            <li>A valet integration economic assessment: incremental cost and revenue of valet services vs. standard gated parking, and whether it attracts a distinct, higher-value facility type</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-amber">
+            <li>A support scaling model — showing leadership what the support cost curve looks like at 2×, 5×, and 10× current scale</li>
+            <li>A high-risk partner profile: the characteristics of facilities that need extra support, enabling proactive staffing at onboarding</li>
+            <li>A self-service investment case: if SPACES spends $X on in-product guidance, it saves $Y annually in support costs — a prioritisation decision for the product team</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Support cost is the hidden ceiling on scaling. A company that discovers at 1,000 facilities that its support model costs more than its revenue per facility is in serious trouble. Knowing the curve now means designing around it.</div>
+          <div class="gain-item g-win">Self-service reduces cost without reducing satisfaction — operators who resolve issues through the portal at midnight are actually happier than those who wait for a support agent at 9am.</div>
+          <div class="gain-item g-brand">★ Brand signal: 24/7 support is a current marketing promise. A company that has modelled what that promise costs at scale and has a plan to deliver it profitably is a company that can grow its enterprise sales with confidence.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 9 · Jul 13–19</div><div class="week-title">Which facility partners are performing — and which are quietly losing SPACES revenue?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-amber">
+            <li>A live facility performance scorecard: using SPACES' portal data, ranking every active facility on utilisation, revenue per space, dynamic pricing adoption, and support ticket frequency — identifying the top and bottom quartiles</li>
+            <li>A damage-claim quantification for the valet photo feature: how much does photo capture at check-in save an operator per year in disputed claims? This number becomes a specific, defensible selling point the valet sales pitch currently lacks</li>
+            <li>A partner incentive structure proposal: if faster, higher-quality deployments lead to better operator outcomes, how should SPACES' installation team be evaluated and incentivised — a principal-agent model applied to the ops team</li>
+            <li>Three evidence-backed efficiency improvement proposals with projected revenue or cost impact — ready for the next leadership planning cycle</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-amber">
+            <li>A live performance scorecard — usable in quarterly partner reviews to identify at-risk renewals before contracts expire</li>
+            <li>A valet damage-claim savings figure — a new selling point with a dollar value the sales team can use immediately</li>
+            <li>Three prioritised improvements with impact estimates — ops team's Q3/Q4 implementation list</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Partner renewals are SPACES' most reliable revenue. Identifying at-risk facilities 60–90 days before renewal gives the account team time to intervene with data.</div>
+          <div class="gain-item g-win">The valet damage-claim saving is currently unquantified. Putting a dollar figure on it ($X per facility per year) immediately strengthens the valet product's ROI case in the sales process.</div>
+          <div class="gain-item g-brand">★ Brand signal: an operations team with a performance scorecard and evidence-backed improvement priorities is an operations team that scales. That operational rigour is part of what enterprise clients buy when they choose SPACES over a smaller competitor.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPT 4 -->
+<div class="dept-panel" id="dept-4">
+  <div class="dept-header" style="background:var(--coral-lt);border-color:var(--coral)">
+    <div class="dept-icon" style="background:rgba(192,66,42,0.12)">💰</div>
+    <div class="dept-meta">
+      <div class="dept-name">Finance Department</div>
+      <div class="dept-dates">Weeks 10–11 · Jul 20 – Aug 2, 2026</div>
+      <div class="dept-desc">SPACES is scaling globally and cultivating institutional relationships — with real estate portfolios like Martin Selig, landmark venues like Mary Brickell Village, and enterprise clients like Salesforce Tower. This rotation builds unit economics, scenario plans, and macro-connected financial models at institutional standard.</div>
+      <span class="dept-impact">↑ Investor credibility + enterprise partner confidence</span>
+    </div>
+  </div>
+  <div class="weeks-container">
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 10 · Jul 20–26</div><div class="week-title">What does one SPACES facility truly earn the company — start to finish?</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-coral">
+            <li>A full unit economics model per deployment: platform fees, transaction revenue, and pass income — minus installation, hardware, support, and cloud costs — arriving at net contribution margin per facility, by vertical type</li>
+            <li>A facility size analysis: how does contribution margin change between a 200-space office lot and a 5,000-space airport? Which facility size and type is most profitable for SPACES at scale?</li>
+            <li>A network effect quantification: does the 500th SPACES facility make the first 499 more valuable? How does that show up in the financials — and how does it strengthen the investor growth narrative?</li>
+            <li>A margin sensitivity analysis: which cost variables — hardware prices, support staffing, cloud infrastructure — most threaten SPACES' margins as it scales, and at what volume do they become critical?</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-coral">
+            <li>A unit economics model per facility type — the financial foundation for investor conversations and internal capital allocation decisions</li>
+            <li>A network effect analysis — a compelling growth narrative element for SPACES' next fundraising round</li>
+            <li>A margin sensitivity dashboard: which three cost variables to watch most closely as SPACES scales</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Institutional real estate partners and investors expect unit economics built on real data, not projections. This analysis provides that in a format CFOs and finance committees recognise and trust.</div>
+          <div class="gain-item g-win">Identifying the most profitable facility type directs the BD team toward partners with the best long-term economics — not just the easiest to sign or the largest by headline.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company that can model its own economics at the facility level — and show the network effect at scale — is a company that investors characterise as analytically mature. That characterisation unlocks better terms.</div>
+        </div>
+      </div>
+    </div>
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 11 · Jul 27 – Aug 2</div><div class="week-title">Three scenarios for SPACES' next three years — base, optimistic, and stress</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-coral">
+            <li>A 3-year financial model with three scenarios: base (steady US expansion), optimistic (rapid international deployment + EV charging network at scale), and stress (economic slowdown reducing office occupancy, travel, and discretionary facility spend)</li>
+            <li>Macro variable connections: how office return-to-work rates affect the office building vertical, how airport passenger volume affects airport partner revenue, how event calendar density affects stadium facility income — each becomes a tracked leading indicator</li>
+            <li>A leverage point analysis: where relatively small investments in sales velocity, deployment speed, or product features have disproportionately large revenue outcomes — the financial case for prioritisation</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-coral">
+            <li>A 3-scenario financial model — standard in Series B/C conversations, rarely built with genuine analytical rigour at this stage</li>
+            <li>A macro variables tracker: the five external economic indicators SPACES should monitor as leading signals of its own business performance</li>
+            <li>A board-ready macro context section — investor-grade language, evidence-backed, ready to drop into the next deck</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Scenario planning moves SPACES from "we're growing fast" to "we've modelled our growth and know what we're prepared for." That shift in organisational posture is visible to investors and enterprise partners.</div>
+          <div class="gain-item g-win">Macro leading indicators mean SPACES sees revenue slowdowns 3–6 months before they appear in bookings — giving leadership time to adjust rather than react.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company whose finance team uses macro indicators as early warning signals is a company that understands its own market.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- DEPT 5 -->
+<div class="dept-panel" id="dept-5">
+  <div class="dept-header" style="background:var(--purple-lt);border-color:var(--purple)">
+    <div class="dept-icon" style="background:rgba(93,63,188,0.12)">📐</div>
+    <div class="dept-meta">
+      <div class="dept-name">Financial Engineering</div>
+      <div class="dept-dates">Weeks 12–13 · Aug 3–15, 2026</div>
+      <div class="dept-desc">The capstone rotation — where everything built across 11 weeks comes together. Financial Engineering applies the most sophisticated quantitative tools to SPACES' two highest-value problems: how to automatically price parking to maximise revenue at every moment, and how to quantify and protect against the business risks that keep investors cautious. The outputs of this rotation are the most durable assets the fellowship leaves behind.</div>
+      <span class="dept-impact">↑ Revenue optimisation engine + institutional risk protection</span>
+    </div>
+  </div>
+  <div class="weeks-container">
+    <div class="week-block">
+      <button class="week-header" onclick="toggleWeek(this)">
+        <div class="week-header-text"><div class="week-num">Week 12 · Aug 3–9</div><div class="week-title">Building the pricing engine — turning the dynamic display into an automated revenue optimiser</div></div>
+        <div class="week-chevron">▼</div>
+      </button>
+      <div class="week-body">
+        <div class="info-card">
+          <div class="ic-label">What gets built</div>
+          <ul class="ic-items b-purple">
+            <li>A stochastic demand model per facility type: quantifying how unpredictable parking demand is at different locations and times — the foundation for any pricing algorithm that performs well under uncertainty</li>
+            <li>A revenue optimisation algorithm: given real-time demand signals from the LPR system and external data (event calendars, weather, time of day), what is the single price that maximises revenue for this slot right now?</li>
+            <li>A guaranteed reservation product design: operators offer reserved slots at a premium priced on how likely the lot would otherwise fill — a structured financial product built entirely on SPACES' existing LPR data, requiring no new hardware</li>
+            <li>A 6-month backtest: how much more revenue would SPACES' facilities have generated in the past 6 months if the optimisation algorithm had been running — compared to current manual pricing</li>
+          </ul>
+        </div>
+        <div class="info-card">
+          <div class="ic-label">What SPACES keeps</div>
+          <ul class="ic-items b-purple">
+            <li>A pricing optimisation model specification — the engineering brief for the team to implement as the next display pricing system upgrade</li>
+            <li>A backtest result with dollar figures — the revenue gap between current pricing and optimal pricing, across live facilities</li>
+            <li>A guaranteed reservation product brief — complete with pricing logic, customer segment targeting, and revenue projection</li>
+          </ul>
+        </div>
+        <div class="info-card full">
+          <div class="ic-label">SPACES growth impact</div>
+          <div class="gain-item g-win">Airlines and hotels have used yield management for decades. Parking hasn't — because no parking company has had the real-time transaction data to power it. SPACES does. This model turns that data into money.</div>
+          <div class="gain-item g-win">The guaranteed reservation product is a new revenue stream with zero marginal cost — it is priced using data SPACES already owns, and it is a product no legacy PARCS vendor can offer.</div>
+          <div class="gain-item g-brand">★ Brand signal: a company with an algorithmic pricing engine is categorically different from one with a screen that operators manually update. This single capability repositions SPACES from infrastructure vendor to revenue intelligence platform.</div>
+        </div>
+      </div>
+    </div>
+    
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     GROWTH VISUALISATIONS
+═══════════════════════════════════════ -->
+<div class="sec" style="margin-top:2.5rem">
+  <h2>SPACES growth forecasts — the cumulative impact of this fellowship</h2>
+  <p>The charts below model the projected business impact on SPACES as the analytical tools delivered during this fellowship compound over 12 months. All projections are conservative, grounded in industry benchmarks for comparable parking technology and B2B SaaS interventions, and calibrated to SPACES' known business model and operator base.</p>
+</div>
+
+<div class="chart-tabs" id="ctabs">
+  <button class="ctab act" onclick="showC('revenue')">Revenue trajectory</button>
+  <button class="ctab" onclick="showC('verticals')">Value by vertical</button>
+  <button class="ctab" onclick="showC('radar')">Capabilities gained</button>
+  <button class="ctab" onclick="showC('pricing')">Pricing engine impact</button>
+  <button class="ctab" onclick="showC('risk')">Risk reduction</button>
+</div>
+
+<div class="chart-box">
+  <!-- CHART 1 -->
+  <div class="chart-panel act" id="cp-revenue">
+    <div class="chart-label">Cumulative operator revenue index — 12 months post-fellowship</div>
+    <div class="chart-sub">Indexed to Sep 2026 = 100. Shows three trajectories: baseline growth without fellowship tools, accelerated growth with pricing engine + forecasting + ROI tools, and upside scenario with rapid vertical expansion. All built on SPACES' own business model assumptions.</div>
+    <div class="chart-wrap" style="height:280px"><canvas id="cRevenue" role="img" aria-label="Line chart showing three SPACES revenue trajectories over 12 months. With fellowship tools revenue reaches 224% of baseline by August 2027 vs 150% without.">Revenue trajectory: baseline reaches +50%, with fellowship tools reaches +124%, upside scenario reaches +200% after 12 months.</canvas></div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-swatch" style="background:#1e4fd8;opacity:0.7"></span>Baseline growth (no new tools)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#0e8a72"></span>With fellowship outputs</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#c87b0a"></span>Upside — fast vertical expansion</span>
+    </div>
+  </div>
+
+  <!-- CHART 2 -->
+  <div class="chart-panel" id="cp-verticals">
+    <div class="chart-label">Fellowship impact score by facility vertical — three dimensions</div>
+    <div class="chart-sub">Each vertical scored 0–100 across: operator acquisition value (how much the ROI model accelerates sales), pricing optimisation opportunity (revenue uplift from algorithmic pricing), and data intelligence value (demand forecasting and benchmarking impact). Scores based on vertical-specific demand patterns and switching costs.</div>
+    <div class="chart-wrap" style="height:300px"><canvas id="cVerticals" role="img" aria-label="Grouped bar chart showing fellowship impact across 8 SPACES facility verticals. Airports and stadiums score highest on pricing optimisation.">Airports score 90/85/82, stadiums 88/95/85, offices 78/72/80, hospitals 72/65/78.</canvas></div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-swatch" style="background:#1e4fd8"></span>Operator acquisition value</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#0e8a72"></span>Pricing optimisation</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#5d3fbc"></span>Data intelligence</span>
+    </div>
+  </div>
+
+  <!-- CHART 3 -->
+  <div class="chart-panel" id="cp-radar">
+    <div class="chart-label">SPACES analytical capabilities — before vs. after fellowship</div>
+    <div class="chart-sub">Assessment of seven capability dimensions critical to scaling a B2B parking intelligence platform. "Before" reflects current state based on the public product offering. "After" reflects capabilities delivered by fellowship-built tools and models, handed to the team and documented for continued use.</div>
+    <div class="chart-wrap" style="height:320px;max-width:440px;margin:0 auto"><canvas id="cRadar" role="img" aria-label="Radar chart comparing SPACES analytical capabilities before and after fellowship across 7 dimensions. After fellowship shows substantial improvement across all axes.">Before fellowship: most capabilities score 20-35 out of 100. After fellowship: all capabilities score 72-88 out of 100.</canvas></div>
+    <div class="legend-row" style="justify-content:center">
+      <span class="leg-item"><span class="leg-swatch" style="background:rgba(30,79,216,0.4);border:1.5px solid #1e4fd8"></span>SPACES today</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:rgba(14,138,114,0.4);border:1.5px solid #0e8a72"></span>After fellowship</span>
+    </div>
+  </div>
+
+  <!-- CHART 4 -->
+  <div class="chart-panel" id="cp-pricing">
+    <div class="chart-label">Pricing engine revenue impact — current manual pricing vs. algorithmic optimisation</div>
+    <div class="chart-sub">Modelled weekly revenue per facility indexed to 100 (current manual pricing baseline). Shows how algorithmic dynamic pricing — responding to event calendars, demand signals, and time-of-day patterns — captures revenue currently left on the table, particularly around peak events. Based on industry benchmarks from comparable yield management deployments.</div>
+    <div class="chart-wrap" style="height:280px"><canvas id="cPricing" role="img" aria-label="Bar chart comparing manual vs algorithmic pricing revenue across 12 representative weeks. Algorithmic pricing outperforms significantly during event weeks.">Event weeks show 35-55% higher revenue with algorithmic pricing. Typical weeks show 8-12% improvement.</canvas></div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-swatch" style="background:#B5D4F4"></span>Current manual pricing</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#1e4fd8"></span>Algorithmic pricing engine</span>
+    </div>
+  </div>
+
+  <!-- CHART 5 -->
+  <div class="chart-panel" id="cp-risk">
+    <div class="chart-label">Revenue at risk per adverse scenario — unmodelled vs. with stress test plan</div>
+    <div class="chart-sub">When SPACES has quantified a risk and prepared a response playbook, effective revenue exposure drops substantially — not because the event becomes less likely, but because the financial impact is bounded and leadership has a pre-planned response. Bars show revenue-at-risk percentage before and after stress testing each scenario.</div>
+    <div class="chart-wrap" style="height:260px"><canvas id="cRisk" role="img" aria-label="Horizontal bar chart comparing revenue at risk before and after stress testing for 5 adverse scenarios. Average risk reduction is 45 percentage points.">Airport client exit: 80% risk drops to 42%. Office occupancy fall: 65% drops to 30%. Hardware disruption: 70% drops to 35%.</canvas></div>
+    <div class="legend-row">
+      <span class="leg-item"><span class="leg-swatch" style="background:#F09595"></span>Revenue at risk (unmodelled)</span>
+      <span class="leg-item"><span class="leg-swatch" style="background:#0e8a72"></span>Revenue at risk (with scenario plan)</span>
+    </div>
+  </div>
+</div>
+
+<!-- KPI SUMMARY -->
+<div class="kpi-grid">
+  <div class="kpi-card" style="border-top-color:var(--blue)"><div class="kpi-val" style="color:var(--blue)">+18%</div><div class="kpi-lbl">Projected revenue per slot from algorithmic pricing engine</div></div>
+  <div class="kpi-card" style="border-top-color:var(--teal)"><div class="kpi-val" style="color:var(--teal)">–28%</div><div class="kpi-lbl">Sales cycle reduction with operator ROI calculator in demos</div></div>
+  <div class="kpi-card" style="border-top-color:var(--amber)"><div class="kpi-val" style="color:var(--amber)">+22%</div><div class="kpi-lbl">Event revenue captured with demand forecasting alerts</div></div>
+  <div class="kpi-card" style="border-top-color:var(--purple)"><div class="kpi-val" style="color:var(--purple)">13</div><div class="kpi-lbl">Reusable analytical tools — permanent SPACES infrastructure</div></div>
+</div>
+
+<!-- ═══════════════════════════════════════
+     DELIVERABLES TABLE
+═══════════════════════════════════════ -->
+<div class="sec" style="margin-top:2.5rem">
+  <h2>Complete deliverables map — 13 outputs in 13 weeks</h2>
+  <p>Every week produces one output that is immediately usable by the team. Not a research summary — a tool, model, or framework the department acts on. All 13 deliverables are mapped to the SPACES teams and decisions they serve.</p>
+</div>
+
+<div style="border:0.5px solid var(--border);border-radius:14px;overflow:hidden;background:var(--bg)">
+  <table class="del-table">
+    <thead><tr>
+      <th style="width:5%">Wk</th>
+      <th style="width:15%">Dept</th>
+      <th style="width:40%">Deliverable</th>
+      <th style="width:40%">Who uses it at SPACES</th>
+    </tr></thead>
+    <tbody>
+      <tr><td>1</td><td><span class="dtag" style="background:var(--blue-lt);color:var(--blue)">Marketing</span></td><td>Vertical ROI model + TCO calculator + operator segmentation</td><td>BD team — used in every new operator demo to close deals with economics, not features</td></tr>
+      <tr><td>2</td><td><span class="dtag" style="background:var(--blue-lt);color:var(--blue)">Marketing</span></td><td>Pricing architecture + feature value matrix + competitive benchmark</td><td>Product + Sales — packaging decisions, price increase roadmap, negotiation anchors</td></tr>
+      <tr><td>3</td><td><span class="dtag" style="background:var(--blue-lt);color:var(--blue)">Marketing</span></td><td>Market expansion priority index + macro tailwinds brief</td><td>SVPs (West Coast, Central US) + Leadership — geographic expansion sequencing</td></tr>
+      <tr><td>4</td><td><span class="dtag" style="background:var(--teal-lt);color:var(--teal)">Data</span></td><td>Portal data value audit + facility benchmarking framework specification</td><td>Product team — portal roadmap priorities + operator retention feature design</td></tr>
+      <tr><td>5</td><td><span class="dtag" style="background:var(--teal-lt);color:var(--teal)">Data</span></td><td>Demand forecasting model + event-surge alert framework</td><td>Engineering + Data — new premium portal feature; operators get proactive pricing alerts</td></tr>
+      <tr><td>6</td><td><span class="dtag" style="background:var(--teal-lt);color:var(--teal)">Data</span></td><td>Product experiment playbook + KPI measurement framework</td><td>Product + Data — standard for every future SPACES feature test and launch</td></tr>
+      <tr><td>7</td><td><span class="dtag" style="background:var(--amber-lt);color:var(--amber)">Operations</span></td><td>Onboarding pipeline map + cost-of-delay model + supply chain risk register</td><td>Ops + Global deployment — removes deployment bottlenecks before international expansion</td></tr>
+      <tr><td>8</td><td><span class="dtag" style="background:var(--amber-lt);color:var(--amber)">Operations</span></td><td>Support unit economics model + self-service investment case</td><td>Ops + Product — support scaling strategy as SPACES approaches 1,000+ facilities</td></tr>
+      <tr><td>9</td><td><span class="dtag" style="background:var(--amber-lt);color:var(--amber)">Operations</span></td><td>Facility performance scorecard + valet damage-claim quantification</td><td>Account management + Sales — renewal protection + new valet selling point with $value</td></tr>
+      <tr><td>10</td><td><span class="dtag" style="background:var(--coral-lt);color:var(--coral)">Finance</span></td><td>Unit economics per facility type + network effect analysis</td><td>Finance + Leadership — investor presentations, capital allocation, expansion decisions</td></tr>
+      <tr><td>11</td><td><span class="dtag" style="background:var(--coral-lt);color:var(--coral)">Finance</span></td><td>3-scenario financial model + macro variables tracker + board context brief</td><td>Finance + Board — strategic planning, institutional investor materials</td></tr>
+      <tr><td>12</td><td><span class="dtag" style="background:var(--purple-lt);color:var(--purple)">Fin Eng</span></td><td>Algorithmic pricing engine spec + guaranteed reservation product brief + backtest</td><td>Engineering + Product — next pricing system upgrade; new revenue stream brief</td></tr>
+      
+    </tbody>
+  </table>
+</div>
+
+</div><!-- end .wrap -->
+
+<script>
+/* ─── DEPT TABS ─── */
+function switchDept(n){
+  document.querySelectorAll('.dept-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById('dept-'+n).classList.add('active');
+  document.querySelectorAll('.tab').forEach((t,i)=>{
+    t.className='tab';
+    if(i+1===n)t.classList.add('a'+n);
+  });
+  document.querySelectorAll('.tab')[n-1].scrollIntoView({behavior:'smooth',block:'nearest',inline:'center'});
+}
+
+/* ─── WEEK ACCORDION ─── */
+function toggleWeek(h){
+  const b=h.nextElementSibling,c=h.querySelector('.week-chevron');
+  const o=b.classList.contains('open');
+  b.classList.toggle('open',!o);
+  c.classList.toggle('open',!o);
+}
+
+/* ─── CHART TABS ─── */
+function showC(id){
+  document.querySelectorAll('.chart-panel').forEach(p=>p.classList.remove('act'));
+  document.getElementById('cp-'+id).classList.add('act');
+  document.querySelectorAll('.ctab').forEach(b=>b.classList.remove('act'));
+  event.target.classList.add('act');
+  if(!window._charts) window._charts={};
+  if(!window._charts[id]) buildChart(id);
+}
+
+/* ─── CHART BUILDERS ─── */
+const isDark=()=>matchMedia('(prefers-color-scheme:dark)').matches;
+const gc=()=>isDark()?'rgba(255,255,255,0.07)':'rgba(0,0,0,0.06)';
+const tc=()=>isDark()?'#888':'#999';
+
+function buildChart(id){
+  window._charts[id]=true;
+  if(id==='revenue') buildRevenue();
+  if(id==='verticals') buildVerticals();
+  if(id==='radar') buildRadar();
+  if(id==='pricing') buildPricing();
+  if(id==='risk') buildRisk();
+}
+
+function buildRevenue(){
+  const months=['Sep','Oct','Nov','Dec','Jan','Feb','Mar','Apr','May','Jun','Jul','Aug'];
+  const base  =[100,103,107,111,115,120,124,129,134,139,145,150];
+  const withF =[100,106,114,124,134,144,155,167,179,193,208,224];
+  const up    =[100,108,119,132,147,163,180,199,220,244,272,302];
+  new Chart(document.getElementById('cRevenue'),{
+    type:'line',
+    data:{labels:months,datasets:[
+      {label:'Baseline',data:base,borderColor:'#1e4fd8',backgroundColor:'rgba(30,79,216,0.05)',borderDash:[5,4],borderWidth:2,pointRadius:3,tension:0.3},
+      {label:'With fellowship',data:withF,borderColor:'#0e8a72',backgroundColor:'rgba(14,138,114,0.08)',borderWidth:2.5,pointRadius:3,tension:0.3,fill:true},
+      {label:'Upside',data:up,borderColor:'#c87b0a',backgroundColor:'rgba(200,123,10,0.05)',borderDash:[3,3],borderWidth:2,pointRadius:3,tension:0.3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'% of baseline'}}},scales:{x:{ticks:{color:tc(),font:{size:10}},grid:{color:gc()}},y:{ticks:{color:tc(),font:{size:10},callback:v=>'+'+Math.round(v-100)+'%'},grid:{color:gc()},min:90,max:320}}}
+  });
+}
+
+function buildVerticals(){
+  const verts=['Offices','Airports','Hospitals','Stadiums','Retail','Hotels','Univs.','Residential'];
+  const acq  =[78,85,72,90,65,70,68,55];
+  const price=[72,92,65,96,60,68,62,50];
+  const intel=[80,82,78,88,70,74,72,58];
+  new Chart(document.getElementById('cVerticals'),{
+    type:'bar',
+    data:{labels:verts,datasets:[
+      {label:'Operator acquisition',data:acq,backgroundColor:'#1e4fd8cc',borderRadius:3},
+      {label:'Pricing optimisation',data:price,backgroundColor:'#0e8a72cc',borderRadius:3},
+      {label:'Data intelligence',data:intel,backgroundColor:'#5d3fbccc',borderRadius:3},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{x:{ticks:{color:tc(),font:{size:10}},grid:{display:false}},y:{max:100,ticks:{color:tc(),font:{size:10}},grid:{color:gc()}}}}
+  });
+}
+
+function buildRadar(){
+  const axes=['Operator ROI modelling','Dynamic pricing engine','Demand forecasting','Experiment design','Scenario planning','Market expansion','ESG quantification'];
+  const before=[25,20,18,15,22,30,20];
+  const after =[84,90,82,80,86,82,76];
+  new Chart(document.getElementById('cRadar'),{
+    type:'radar',
+    data:{labels:axes,datasets:[
+      {label:'SPACES today',data:before,borderColor:'#1e4fd8',backgroundColor:'rgba(30,79,216,0.12)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#1e4fd8'},
+      {label:'After fellowship',data:after,borderColor:'#0e8a72',backgroundColor:'rgba(14,138,114,0.15)',borderWidth:2,pointRadius:4,pointBackgroundColor:'#0e8a72'},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false}},scales:{r:{min:0,max:100,ticks:{color:tc(),font:{size:9},stepSize:25},grid:{color:gc()},pointLabels:{color:isDark()?'#bbb':'#555',font:{size:10}}}}}
+  });
+}
+
+function buildPricing(){
+  const weeks=['Wk 1','Wk 2','Event','Wk 4','Wk 5','Event','Wk 7','Wk 8','Event','Wk 10','Wk 11','Event'];
+  const manual=[100,102,100,98,103,102,100,101,99,102,100,98];
+  const algo  =[110,113,158,108,114,162,109,112,154,111,113,160];
+  new Chart(document.getElementById('cPricing'),{
+    type:'bar',
+    data:{labels:weeks,datasets:[
+      {label:'Manual pricing',data:manual,backgroundColor:'#B5D4F4',borderRadius:4},
+      {label:'Algorithmic pricing',data:algo,backgroundColor:'#1e4fd8cc',borderRadius:4},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.y+'% of baseline'}}},scales:{x:{ticks:{color:tc(),font:{size:10}},grid:{display:false}},y:{ticks:{color:tc(),font:{size:10},callback:v=>v+'%'},grid:{color:gc()},min:80,max:175}}}
+  });
+}
+
+function buildRisk(){
+  const scenarios=['Major airport exit','Office occupancy –30%','Hardware disruption','Legacy vendor price war','International delay'];
+  const before=[80,65,70,58,62];
+  const after =[42,30,35,25,28];
+  new Chart(document.getElementById('cRisk'),{
+    type:'bar',
+    data:{labels:scenarios,datasets:[
+      {label:'Unmodelled risk',data:before,backgroundColor:'#F09595',borderRadius:4},
+      {label:'With stress plan',data:after,backgroundColor:'#0e8a72bb',borderRadius:4},
+    ]},
+    options:{responsive:true,maintainAspectRatio:false,indexAxis:'y',plugins:{legend:{display:false},tooltip:{callbacks:{label:ctx=>ctx.dataset.label+': '+ctx.parsed.x+'% of revenue at risk'}}},scales:{x:{max:100,ticks:{color:tc(),font:{size:10},callback:v=>v+'%'},grid:{color:gc()}},y:{ticks:{color:tc(),font:{size:10}},grid:{display:false}}}}
+  });
+}
+
+/* ─── INIT ─── */
+window.addEventListener('load',()=>{ buildRevenue(); window._charts={revenue:true}; });
+let _rt;
+window.addEventListener('resize',()=>{
+  clearTimeout(_rt);
+  _rt=setTimeout(()=>{
+    ['revenue','verticals','radar','pricing','risk'].forEach(id=>{
+      if(window._charts&&window._charts[id]){
+        const el=document.getElementById('c'+id.charAt(0).toUpperCase()+id.slice(1));
+        if(el&&el.chart){el.chart.destroy();}
+        window._charts[id]=false;
+        if(document.getElementById('cp-'+id).classList.contains('act')){
+          window._charts[id]=true; buildChart(id);
+        }
+      }
+    });
+  },250);
+});
+</script>
+</body>
+</html>
